@@ -270,7 +270,8 @@ Treasury-Cash-Flow-Analytics/
 |-- sql/
 |   |-- 02_data_quality.sql
 |   |-- 03_monthly_cash_flow.sql
-|   `-- 04_liquidity_analysis.sql
+|   |-- 04_liquidity_analysis.sql
+└   |-- 05_reporting_view.sql
 |
 |-- docs/
 |   |-- 01_data_quality_findings.md
