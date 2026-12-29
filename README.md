@@ -1,13 +1,14 @@
 
+
 # Treasury & Cash Flow Analytics
 
 ### SQL & Power BI Portfolio Project
 
 An end-to-end data analytics project focused on corporate treasury operations, bank transactions, cash flow analysis, and liquidity monitoring.
 
-The project demonstrates how raw financial transaction data can be transformed into meaningful business insights using PostgreSQL, SQL, and Power BI.
+The project demonstrates how financial transaction data can be transformed into actionable business insights using PostgreSQL, SQL, and Power BI.
 
-> **Project Status:** SQL Analysis Completed | Power BI Dashboard In Progress
+**Project Status: SQL Analysis Completed | Power BI Dashboard Completed**
 
 ---
 
@@ -15,28 +16,32 @@ The project demonstrates how raw financial transaction data can be transformed i
 
 This project simulates the treasury operations of a global manufacturing group.
 
-The objective is to analyze bank transaction data, evaluate historical cash flows, reconstruct bank balances, and identify potential liquidity risks.
+The objective is to analyze bank transactions, monitor historical cash flows, reconstruct bank balances, and identify potential liquidity risks.
 
-The analysis focuses on three main business areas:
+The project covers four analytical areas:
 
-1. **Data Quality** – Validate financial transaction data.
-2. **Cash Flow Analysis** – Analyze cash inflows, outflows, and monthly trends.
-3. **Liquidity Analysis** – Reconstruct bank balances and identify negative cash positions.
+1. Data Quality Analysis
+2. Monthly Cash Flow Analysis
+3. Liquidity & Bank Balance Analysis
+4. Interactive Power BI Reporting
 
-The next phase focuses on developing an interactive Power BI dashboard.
+The final deliverable is a three-page Power BI dashboard supported by documented SQL analyses.
+
+---
 
 ## 2. Dataset
 
-The project uses a synthetic financial dataset designed to represent corporate treasury operations.
+The project uses synthetic corporate treasury data.
 
 | Dataset Attribute | Value |
 |---|---|
 | Bank Transactions | 60,000 |
 | Bank Accounts | 16 |
+| Legal Entities | 4 |
 | Reporting Period | January 2024 – September 2026 |
 | Currencies | CZK, EUR, USD, PLN |
 | Database | PostgreSQL |
-| Data Type | Synthetic corporate treasury data |
+| Data Type | Synthetic financial data |
 
 ### Main Database Tables
 
@@ -47,26 +52,50 @@ The project uses a synthetic financial dataset designed to represent corporate t
 - `staging.opening_balances`
 - `staging.fx_rates`
 
-The dataset includes transaction dates, currencies, transaction amounts, account identifiers, and other financial attributes used in treasury reporting.
+### Reporting View
+
+- `reporting.monthly_bank_balances`
+
+The reporting view reconstructs historical month-end bank balances by combining opening balances with cumulative cash flows.
+
+---
 
 ## 3. Technologies & Skills
 
-**Technologies:**
+### Technologies
+
 - PostgreSQL
 - DBeaver
 - SQL
-- Power BI (in progress)
+- Power BI Desktop
+- Power Query
+- DAX
 - GitHub
 
-**SQL Skills Applied:**
-- Data validation and quality checks
-- Aggregations (`SUM`, `COUNT`, `MIN`)
-- Filtering (`WHERE`, `HAVING`)
-- Multiple table joins
+### SQL Skills
+
+- Data quality validation
+- Financial data aggregation
+- Multi-table JOIN operations
 - Common Table Expressions (CTEs)
 - Window functions (`LAG`, `ROW_NUMBER`, `SUM OVER`)
-- Date transformations (`DATE_TRUNC`, `EXTRACT`)
+- Date transformations
 - Financial reconciliation
+- SQL Views
+
+### Power BI Skills
+
+- Data modeling and relationships
+- DAX measures
+- Filter context and `CALCULATE`
+- Calculated columns
+- Date dimension
+- Interactive slicers
+- KPI cards and visualizations
+- Conditional formatting
+- Financial dashboard design
+
+---
 
 ## 4. SQL Business Tasks
 
@@ -75,158 +104,223 @@ The dataset includes transaction dates, currencies, transaction amounts, account
 **Objective:** Validate the integrity and completeness of transaction data before financial analysis.
 
 **Key Findings:**
+
 - 60,000 transactions analyzed.
 - 561 transactions with missing category assignments.
-- No duplicate transaction groups detected using the selected duplicate criteria.
+- No duplicate transaction groups under the selected validation criteria.
 - No zero-amount transactions identified.
 
 **SQL:** [Data Quality Analysis](sql/02_data_quality.sql)
 
 **Documentation:** [Data Quality Findings](docs/01_data_quality_findings.md)
 
-### Business Task 02 – Cash Flow Analysis
+### Business Task 02 – Monthly Cash Flow Analysis
 
-**Objective:** Analyze monthly incoming, outgoing, and net cash flows across currencies and legal entities.
+**Objective:** Analyze monthly cash inflows, cash outflows, and net cash flow across currencies and legal entities.
 
 **Key Analyses:**
-- Monthly net cash flow by currency
-- Monthly incoming and outgoing cash flows
-- Top 3 month-over-month cash flow declines
-- Cash flow analysis by legal entity
-- Join integrity validation
+
+- Monthly cash flow by currency
+- Incoming and outgoing cash flows
+- Month-over-month cash flow changes
+- Top 3 monthly cash flow declines
+- Cash flow by legal entity
+- JOIN integrity validation
 
 **Key Findings:**
-- Negative net cash flow across all four currencies over the analyzed period.
-- Significant month-over-month cash flow declines identified.
-- All 60,000 transactions retained after joining bank accounts and legal entities.
+
+- Negative cumulative net cash flow across all four currencies during the analyzed period.
+- Several significant month-over-month declines were identified.
+- All 60,000 transactions were retained after joining bank accounts and legal entities.
 
 **SQL:** [Monthly Cash Flow Analysis](sql/03_monthly_cash_flow.sql)
 
-**Documentation:** [Cash Flow Findings](docs/02_monthly_cash_flow_findings.md)
+**Documentation:** [Monthly Cash Flow Findings](docs/02_monthly_cash_flow_findings.md)
 
 ### Business Task 03 – Liquidity & Bank Balance Analysis
 
 **Objective:** Reconstruct historical monthly bank balances and identify accounts with negative cash positions.
 
 **Key Analyses:**
+
 - Opening balance validation
 - Net cash flow by bank account
 - Full-period closing balance calculation
 - Historical monthly balance development
-- Liquidity risk assessment
+- Negative balance identification
 - Closing balance reconciliation
 
 **Key Findings:**
-- All 16 bank accounts have valid opening balance records.
+
+- All 16 bank accounts have opening balance records.
 - All accounts experienced at least one negative calculated month-end balance.
 - Account 1 first recorded a negative month-end balance in October 2024.
-- Several bank accounts had negative balances throughout all 33 analyzed months.
+- Some accounts had negative balances throughout the full reporting period.
 - No reconciliation differences were identified between the two closing balance calculation methods.
 
 **SQL:** [Liquidity Analysis](sql/04_liquidity_analysis.sql)
 
 **Documentation:** [Liquidity Findings](docs/03_liquidity_findings.md)
 
-## 5. Business Insights
+---
 
-The SQL analysis highlights several treasury reporting considerations.
+## 5. Power BI Dashboard
 
-**Cash Flow Monitoring**
+The Power BI report consists of three interactive pages designed to support treasury monitoring and financial analysis.
 
-Historical cash flow trends can help identify periods of significant cash outflows and support further investigation of payment activity.
+### Page 1 – Cash Flow Overview
 
-**Liquidity Monitoring**
+**Business Question:**
 
-Reconstructing monthly bank balances enables the identification of accounts with persistent negative calculated balances.
+How do cash inflows, cash outflows, and net cash flow develop across reporting periods and legal entities?
 
-**Data Quality**
+**Dashboard Features:**
 
-Validating transaction data and opening balances is essential before producing financial reports.
+- Cash Inflow, Cash Outflow, and Net Cash Flow KPIs
+- Monthly inflow versus outflow comparison
+- Monthly net cash flow trend
+- Cash flow comparison by legal entity
+- Interactive currency, entity, and year filters
 
-**Currency Considerations**
+![Cash Flow Overview](powerbi/screenshots/Cash%20Flow%20Overview.png)
 
-Financial amounts denominated in different currencies should not be consolidated without appropriate exchange rate conversion.
+### Page 2 – Liquidity & Bank Balances
 
-**Important:** The dataset is synthetic. Negative calculated balances do not automatically indicate corporate insolvency or actual funding shortages.
+**Business Question:**
 
-## 6. Power BI Dashboard (In Progress)
+How do historical bank balances develop, and which bank accounts show potential liquidity risks?
 
-The next phase of the project will focus on interactive Power BI reporting.
+**Dashboard Features:**
 
-### Planned Dashboard Pages
+- Period Opening Balance
+- Closing Balance
+- Negative Accounts at Period End
+- Lowest Monthly Balance
+- Monthly Closing Balance Trend
+- Closing Balance by Account
+- Liquidity Risk Summary
 
-**Page 1 – Cash Flow Overview**
-- Total cash inflows and outflows
-- Monthly net cash flow trends
-- Currency and entity filters
-- Key financial KPIs
+The reporting page identifies the first negative month and the number of months with negative closing balances for individual bank accounts.
 
-**Page 2 – Liquidity & Bank Balances**
-- Historical monthly bank balances
-- Negative balance monitoring
-- Bank account comparison
-- Liquidity development over time
+![Liquidity & Bank Balances](powerbi/screenshots/Liquidity%20%26%20Bank%20Balances.png)
 
-**Page 3 – Cash Outflow Analysis**
-- Outgoing payments by category
-- Main cash outflow drivers
-- Payment analysis by legal entity
-- Bank account and currency breakdowns
+### Page 3 – Cash Outflow Analysis
 
-Dashboard screenshots and the Power BI project file will be added after completion.
+**Business Question:**
+
+Which payment categories and legal entities contribute the most to cash outflows?
+
+**Dashboard Features:**
+
+- Total Cash Outflow
+- Outgoing Transactions
+- Largest Outgoing Payment
+- Cash Outflow by Category
+- Monthly Cash Outflow Trend
+- Cash Outflow by Legal Entity
+- Outflow Breakdown by Category and Entity
+
+Transactions with missing category assignments are explicitly labeled `UNCATEGORIZED` rather than excluded from the analysis.
+
+![Cash Outflow Analysis](powerbi/screenshots/Cash%20Outflow%20Analysis.png)
+
+### Download Power BI Report
+
+[Download Treasury Cash Flow Analytics (.pbix)](powerbi/Treasury_Cash_Flow_Analytics.pbix)
+
+The report was developed using Power BI Desktop and an imported PostgreSQL dataset.
+
+---
+
+## 6. Business Insights
+
+### Cash Flow Monitoring
+
+Monthly cash flow reporting helps identify periods of increased spending, changes in cash flow performance, and differences between legal entities.
+
+### Liquidity Monitoring
+
+Historical bank balance reconstruction provides visibility into account-level cash positions and periods with negative calculated balances.
+
+### Cash Outflow Drivers
+
+Supplier payments represent the largest cash outflow category in the reviewed CZK reporting example.
+
+The dashboard enables further analysis of spending by category, reporting period, legal entity, and bank account.
+
+### Data Quality
+
+Missing transaction categories were identified during SQL validation and retained in Power BI under the `UNCATEGORIZED` label.
+
+### Currency Considerations
+
+Financial amounts denominated in different currencies are analyzed separately. They should not be consolidated without appropriate exchange rate conversion.
+
+**Important:** The dataset is synthetic. Negative calculated bank balances do not automatically indicate corporate insolvency or actual funding shortages.
+
+---
 
 ## 7. Repository Structure
 
 ```text
 Treasury-Cash-Flow-Analytics/
-│
-├── README.md
-│
-├── sql/
-│   ├── 02_data_quality.sql
-│   ├── 03_monthly_cash_flow.sql
-│   └── 04_liquidity_analysis.sql
-│
-└── docs/
-    ├── 01_data_quality_findings.md
-    ├── 02_monthly_cash_flow_findings.md
-    └── 03_liquidity_findings.md
+|
+|-- README.md
+|
+|-- sql/
+|   |-- 02_data_quality.sql
+|   |-- 03_monthly_cash_flow.sql
+|   `-- 04_liquidity_analysis.sql
+|
+|-- docs/
+|   |-- 01_data_quality_findings.md
+|   |-- 02_monthly_cash_flow_findings.md
+|   `-- 03_liquidity_findings.md
+|
+`-- powerbi/
+    |-- Treasury_Cash_Flow_Analytics.pbix
+    |
+    `-- screenshots/
+        |-- Cash Flow Overview.png
+        |-- Liquidity & Bank Balances.png
+        `-- Cash Outflow Analysis.png
 ```
 
-## 8. Project Development
+---
+
+## 8. Project Development Process
 
 The project follows a structured analytical workflow:
 
 1. Define treasury-related business questions.
 2. Prepare and validate the source data.
 3. Analyze cash flow and liquidity using SQL.
-4. Verify financial calculations and reconcile results.
-5. Document findings and business implications.
-6. Build interactive Power BI dashboards.
+4. Create a reporting view for monthly bank balances.
+5. Build the Power BI data model.
+6. Develop DAX measures and interactive dashboards.
+7. Validate selected financial results against SQL outputs.
+8. Document findings and publish the project.
 
-AI tools were used as learning and development support, including SQL troubleshooting, code review, and documentation assistance.
-
-## 9. Power BI Dashboard
-
-### 1. Cash Flow Overview
-
-![Cash Flow Overview](powerbi/screenshots/Cash%20Flow%20Overview.png)
-
-### 2. Liquidity & Bank Balances
-
-![Liquidity & Bank Balances](powerbi/screenshots/Liquidity%20%26%20Bank%20Balances.png)
-
-### 3. Cash Outflow Analysis
-
-![Cash Outflow Analysis](powerbi/screenshots/Cash%20Outflow%20Analysis.png)
-
-### Download Power BI Report
-
-[Download the Power BI report](powerbi/Treasury_Cash_Flow_Analytics.pbix)
+AI tools were used as learning and development support, including SQL troubleshooting, code review, Power BI guidance, and documentation assistance.
 
 ---
 
-**Project:** Treasury & Cash Flow Analytics  
-**Tools:** PostgreSQL | SQL | DBeaver | Power BI  
-**Focus:** Treasury Reporting | Cash Flow | Liquidity | Data Analytics
+## 9. Project Limitations
+
+- All financial records are synthetic and do not represent actual corporate transactions.
+- Bank balances are reconstructed from opening balances and recorded transactions.
+- Different currencies are not consolidated into a single reporting currency.
+- The report is intended as an analytical portfolio demonstration rather than a production treasury management system.
+- Reproducing the report's data refresh requires access to the underlying PostgreSQL database or an equivalent data source.
+
+---
+
+## 10. Project Outcome
+
+The project combines practical treasury domain knowledge with SQL-based financial analysis and interactive Power BI reporting.
+
+It demonstrates an end-to-end analytical workflow covering data validation, financial calculations, data modeling, dashboard development, and business interpretation.
+
+**Focus:** Treasury Analytics | Cash Flow Reporting | Liquidity Monitoring | SQL | Power BI
+
 
