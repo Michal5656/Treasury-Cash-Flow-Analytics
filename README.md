@@ -206,13 +206,23 @@ The project follows a structured analytical workflow:
 
 AI tools were used as learning and development support, including SQL troubleshooting, code review, and documentation assistance.
 
-## 9. Next Steps
+## 9. Power BI Dashboard
 
-- Connect Power BI to PostgreSQL.
-- Prepare the data model.
-- Develop DAX measures and interactive reports.
-- Validate Power BI results against SQL calculations.
-- Publish dashboard screenshots and project documentation.
+### 1. Cash Flow Overview
+
+![Cash Flow Overview](powerbi/screenshots/Cash%20Flow%20Overview.png)
+
+### 2. Liquidity & Bank Balances
+
+![Liquidity & Bank Balances](powerbi/screenshots/Liquidity%20%26%20Bank%20Balances.png)
+
+### 3. Cash Outflow Analysis
+
+![Cash Outflow Analysis](powerbi/screenshots/Cash%20Outflow%20Analysis.png)
+
+### Download Power BI Report
+
+[Download the Power BI report](powerbi/Treasury_Cash_Flow_Analytics.pbix)
 
 ---
 
