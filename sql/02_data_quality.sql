@@ -20,3 +20,27 @@ HAVING COUNT(*) <> 2 OR SUM(amount) <> 0;
 SELECT COUNT(*) AS mismatched_currency
 FROM staging.bank_transactions t JOIN staging.bank_accounts a USING(account_id)
 WHERE t.currency_code <> a.currency_code;
+ -- Check duplicate transactions based on account, amount, and booking date.
+-- Expected result: 0 rows.
+
+SELECT
+    account_id,
+    booking_date,
+    amount,
+    COUNT(*) AS duplicate_count
+FROM staging.bank_transactions
+GROUP BY
+    account_id,
+    booking_date,
+    amount
+HAVING COUNT(*) > 1
+ORDER BY duplicate_count DESC;
+
+
+-- Check zero-amount transactions.
+-- Expected result: 0.
+
+SELECT
+    COUNT(*) AS zero_amount_transactions
+FROM staging.bank_transactions
+WHERE amount = 0;
