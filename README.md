@@ -52,13 +52,29 @@ The project uses synthetic corporate treasury data.
 - `staging.opening_balances`
 - `staging.fx_rates`
 
+
 ### Reporting View
 
-- `reporting.monthly_bank_balances`
+The project includes a dedicated PostgreSQL reporting view:
 
-The reporting view reconstructs historical month-end bank balances by combining opening balances with cumulative cash flows.
+**[`reporting.monthly_bank_balances`](sql/05_reporting_view.sql)**
 
----
+The view reconstructs historical month-end bank balances by combining opening balances with cumulative net cash flows.
+
+**Calculation:**
+
+Monthly Closing Balance = Opening Balance + Cumulative Net Cash Flow
+
+The reporting view uses Common Table Expressions (CTEs) and SQL window functions to calculate:
+
+- Monthly net cash flow by bank account
+- Cumulative net cash flow using `SUM() OVER()`
+- Historical monthly closing balances
+- Currency-specific account balances
+
+Each row represents one bank account and one reporting month.
+
+The view serves as the primary data source for the **Liquidity & Bank Balances** Power BI dashboard.
 
 ## 3. Technologies & Skills
 
@@ -158,9 +174,13 @@ The reporting view reconstructs historical month-end bank balances by combining 
 - Some accounts had negative balances throughout the full reporting period.
 - No reconciliation differences were identified between the two closing balance calculation methods.
 
+
 **SQL:** [Liquidity Analysis](sql/04_liquidity_analysis.sql)
 
+**Reporting View:** [Monthly Bank Balance Reporting View](sql/05_reporting_view.sql)
+
 **Documentation:** [Liquidity Findings](docs/03_liquidity_findings.md)
+
 
 ---
 
@@ -260,34 +280,33 @@ Financial amounts denominated in different currencies are analyzed separately. T
 
 ---
 
+
 ## 7. Repository Structure
 
 ```text
 Treasury-Cash-Flow-Analytics/
-|
-|-- README.md
-|
-|-- sql/
-|   |-- 02_data_quality.sql
-|   |-- 03_monthly_cash_flow.sql
-|   |-- 04_liquidity_analysis.sql
-└   |-- 05_reporting_view.sql
-|
-|-- docs/
-|   |-- 01_data_quality_findings.md
-|   |-- 02_monthly_cash_flow_findings.md
-|   `-- 03_liquidity_findings.md
-|
-`-- powerbi/
-    |-- Treasury_Cash_Flow_Analytics.pbix
-    |
-    `-- screenshots/
-        |-- Cash Flow Overview.png
-        |-- Liquidity & Bank Balances.png
-        `-- Cash Outflow Analysis.png
+│
+├── README.md
+│
+├── sql/
+│   ├── 02_data_quality.sql
+│   ├── 03_monthly_cash_flow.sql
+│   ├── 04_liquidity_analysis.sql
+│   └── 05_reporting_view.sql
+│
+├── docs/
+│   ├── 01_data_quality_findings.md
+│   ├── 02_monthly_cash_flow_findings.md
+│   └── 03_liquidity_findings.md
+│
+└── powerbi/
+    ├── Treasury_Cash_Flow_Analytics.pbix
+    │
+    └── screenshots/
+        ├── Cash Flow Overview.png
+        ├── Liquidity & Bank Balances.png
+        └── Cash Outflow Analysis.png
 ```
-
----
 
 ## 8. Project Development Process
 
